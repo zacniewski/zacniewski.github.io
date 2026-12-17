@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prosty przewodnik pokazujący, jak przygotować i wydać własną grę na Steam.">
+  <title>Jak wydać własną grę na Steam? — infografika</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17233b;
+      --muted: #4a5872;
+      --paper: #f4f7fc;
+      --card: #ffffff;
+      --line: #cbd6e8;
+      --blue: #124e96;
+      --blue-soft: #e8f2ff;
+      --teal: #006b62;
+      --teal-soft: #e4f6f1;
+      --orange: #8a3d08;
+      --orange-soft: #fff0df;
+      --focus: #8a3d08;
+    }
+
+    /* Utrzymujemy wygodną szerokość tekstu i czytelny kontrast kolorów. */
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    a { color: var(--blue); text-decoration-thickness: 0.1em; text-underline-offset: 0.18em; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+    .skip-link {
+      position: absolute;
+      top: 0.5rem;
+      left: 0.5rem;
+      z-index: 2;
+      padding: 0.65rem 0.9rem;
+      transform: translateY(-160%);
+      background: var(--card);
+      border: 2px solid var(--blue);
+      border-radius: 0.5rem;
+    }
+    .skip-link:focus { transform: translateY(0); }
+    .page { width: min(1100px, calc(100% - 2rem)); margin: 0 auto; }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      margin: 1.25rem auto 1.5rem;
+      padding: clamp(1.5rem, 5vw, 3.75rem);
+      border-radius: 1.5rem;
+      color: #fff;
+      background: linear-gradient(125deg, #102d58, #124e96 66%, #006b62);
+    }
+    .eyebrow { margin: 0 0 0.5rem; color: #d7ecff; font-size: 0.85rem; font-weight: 750; letter-spacing: 0.12em; text-transform: uppercase; }
+    h1 { max-width: 760px; margin: 0; font-size: clamp(2.2rem, 6vw, 4.5rem); line-height: 1.04; letter-spacing: -0.04em; }
+    .hero-intro { max-width: 680px; margin: 1.1rem 0 0; color: #edf6ff; font-size: clamp(1.05rem, 2.4vw, 1.3rem); }
+    .hero-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      margin-top: 1.5rem;
+      padding: 0.65rem 0.9rem;
+      border: 1px solid #a7d8ec;
+      border-radius: 0.7rem;
+      background: #0c294d;
+      color: #fff;
+      font-weight: 700;
+    }
+    .hero-note span { color: #9ce5d2; font-size: 1.35rem; }
+    section { margin: 1.5rem 0; }
+    .section-heading { margin: 0 0 0.35rem; font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.2; }
+    .section-lead { max-width: 740px; margin: 0 0 1rem; color: var(--muted); }
+
+    /* Sześć równych kart pokazuje drogę gry od rejestracji aż do premiery. */
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.8rem; counter-reset: step; }
+    .step {
+      position: relative;
+      min-height: 185px;
+      padding: 1rem;
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      background: var(--card);
+      counter-increment: step;
+    }
+    .step::before {
+      content: counter(step, decimal-leading-zero);
+      display: grid;
+      width: 2.2rem;
+      height: 2.2rem;
+      margin-bottom: 0.8rem;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--blue);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+    .step h3 { margin: 0 0 0.4rem; font-size: 1.05rem; line-height: 1.25; }
+    .step p { margin: 0; color: var(--muted); font-size: 0.93rem; }
+    .step code, code { padding: 0.08em 0.28em; border-radius: 0.25em; background: #edf1f7; color: #24334e; font: 0.92em ui-monospace, SFMono-Regular, Consolas, monospace; }
+
+    .comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .compare-card { padding: 1.2rem; border: 1px solid var(--line); border-radius: 1rem; background: var(--card); }
+    .compare-card h3 { display: flex; align-items: center; gap: 0.6rem; margin: 0 0 0.7rem; font-size: 1.2rem; }
+    .compare-icon { display: grid; width: 2rem; height: 2rem; place-items: center; border-radius: 0.55rem; background: var(--blue-soft); color: var(--blue); font-weight: 850; }
+    .compare-card ul { margin: 0; padding-left: 1.25rem; }
+    .compare-card li + li { margin-top: 0.35rem; }
+    .container-card { border-top: 5px solid var(--teal); }
+    .vm-card { border-top: 5px solid var(--orange); }
+    .callout {
+      margin-top: 1rem;
+      padding: 1rem 1.1rem;
+      border-left: 5px solid var(--orange);
+      border-radius: 0.5rem;
+      background: var(--orange-soft);
+      color: #482309;
+    }
+    .callout strong { color: #612b05; }
+    .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; }
+    .principle { padding: 1rem; border-radius: 0.9rem; background: var(--teal-soft); }
+    .principle strong { display: block; margin-bottom: 0.2rem; color: #004d46; }
+    .principle p { margin: 0; color: #243e3a; }
+    footer { margin: 2rem 0 1.5rem; padding: 1.2rem 0 0.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+    footer p { margin: 0.4rem 0; }
+    .sources { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; padding-left: 1.2rem; }
+
+    /* Ruch jest tylko dekoracyjny — wyłączamy płynne przewijanie zgodnie z preferencją. */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+    @media (max-width: 820px) {
+      .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .page { width: min(100% - 1rem, 1100px); }
+      .hero { margin-top: 0.5rem; border-radius: 1rem; }
+      .steps, .comparison, .principles { grid-template-columns: 1fr; }
+      .step { min-height: auto; }
+    }
+    /* Wydruk pozostawia treść, lecz usuwa tła i ozdobniki zużywające tusz. */
+    @media print {
+      body { background: #fff; color: #111; font-size: 11pt; }
+      .page { width: 100%; }
+      .hero { margin: 0 0 1rem; padding: 1.2rem; border: 1px solid #555; background: #fff; color: #111; }
+      .hero-intro, .eyebrow { color: #222; }
+      .hero-note { border-color: #555; background: #fff; color: #111; }
+      .steps { grid-template-columns: repeat(3, 1fr); gap: 0.35rem; }
+      .step { min-height: 0; padding: 0.55rem; break-inside: avoid; }
+      .comparison, .principles { break-inside: avoid; }
+      a { color: #111; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#tresc">Przejdź do głównej treści</a>
+  <header class="page hero">
+    <p class="eyebrow">Infografika · publikowanie gier</p>
+    <h1>Jak dodać swoją grę na Steam?</h1>
+    <p class="hero-intro">Wydanie gry to nie tylko przesłanie plików. Trzeba przygotować konto Steamworks, stronę sklepu, działającą wersję gry i przejść kontrolę przed premierą.</p>
+    <p class="hero-note"><span aria-hidden="true">$</span> Steam Direct: 100 USD (lub równowartość) za każdą nową grę</p>
+  </header>
+
+  <main id="tresc" class="page">
+    <section aria-labelledby="droga">
+      <h2 id="droga" class="section-heading">Sześć kroków do premiery</h2>
+      <p class="section-lead">To uproszczona kolejność działań. W panelu Steamworks część ustawień można przygotowywać równolegle; aktualne wymagania sprawdzaj w oficjalnej dokumentacji.</p>
+      <div class="steps" aria-label="Kolejne etapy publikowania gry na Steam">
+        <article class="step">
+          <h3>Załóż konto Steamworks</h3>
+          <p>Uzupełnij wymagane dokumenty, dane prawne, podatkowe i bankowe oraz potwierdź tożsamość.</p>
+        </article>
+        <article class="step">
+          <h3>Opłać Steam Direct</h3>
+          <p>Opłata wynosi 100 USD lub równowartość za każdą nową aplikację, którą chcesz wydać.</p>
+        </article>
+        <article class="step">
+          <h3>Przygotuj stronę sklepu</h3>
+          <p>Dodaj opis, grafiki, zrzuty ekranu, wymagania sprzętowe i planowaną datę premiery.</p>
+        </article>
+        <article class="step">
+          <h3>Pokaż „Wkrótce”</h3>
+          <p>Po zatwierdzeniu strony możesz ją opublikować wcześniej, informować graczy i zbierać listy życzeń.</p>
+        </article>
+        <article class="step">
+          <h3>Prześlij build przez SteamPipe</h3>
+          <p>Przygotuj wersję gry w swoim silniku, skonfiguruj pliki i prześlij build narzędziami Steamworks.</p>
+        </article>
+        <article class="step">
+          <h3>Kontrola i premiera</h3>
+          <p>Valve sprawdza stronę i build. Po zatwierdzeniu oraz spełnieniu wymagań możesz uruchomić premierę.</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="checklista">
+      <h2 id="checklista" class="section-heading">Zanim klikniesz „Opublikuj”</h2>
+      <p class="section-lead">Krótka lista pomaga uniknąć typowych problemów tuż przed przekazaniem gry do sprawdzenia.</p>
+      <div class="comparison">
+        <article class="compare-card container-card">
+          <h3><span class="compare-icon" aria-hidden="true">✓</span> Strona sklepu</h3>
+          <ul>
+            <li>opis i grafiki odpowiadają rzeczywistej grze;</li>
+            <li>sprawdź języki, kategorię wiekową i wymagania;</li>
+            <li>upewnij się, że masz prawa do wszystkich materiałów.</li>
+          </ul>
+        </article>
+        <article class="compare-card vm-card">
+          <h3><span class="compare-icon" aria-hidden="true">▶</span> Build gry</h3>
+          <ul>
+            <li>zainstaluj go na czystym komputerze i uruchom;</li>
+            <li>sprawdź, czy właściwa wersja jest przypisana do testów;</li>
+            <li>przetestuj aktualizacje i najważniejsze funkcje gry.</li>
+          </ul>
+        </article>
+      </div>
+      <aside class="callout"><strong>Ważne:</strong> opłata Steam Direct nie jest zwykłą opłatą za konto. Zgodnie z aktualnymi zasadami Steam może zostać odzyskana po osiągnięciu przez produkt 1 000 USD skorygowanego przychodu brutto ze sprzedaży lub zakupów w grze. Warunki i kwoty sprawdź przed rejestracją.</aside>
+    </section>
+
+    <section aria-labelledby="dobre-praktyki">
+      <h2 id="dobre-praktyki" class="section-heading">O czym jeszcze pamiętać?</h2>
+      <div class="principles">
+        <article class="principle"><strong>Budżet</strong><p>Uwzględnij opłatę za aplikację oraz czas potrzebny na przygotowanie materiałów.</p></article>
+        <article class="principle"><strong>Testy</strong><p>Nie czekaj z przesłaniem builda do ostatniego dnia — zostaw czas na poprawki.</p></article>
+        <article class="principle"><strong>Prawa</strong><p>Używaj własnych lub licencjonowanych grafik, muzyki, czcionek i nazw.</p></article>
+      </div>
+      <aside class="callout"><strong>Uwaga:</strong> Steamworks może aktualizować opłaty i wymagania. Ta infografika przedstawia ogólny proces, a nie gwarancję przyjęcia gry ani poradę prawną.</aside>
+    </section>
+
+    <footer>
+      <p><strong>Autor:</strong> Bartek Zacniewski · materiał edukacyjny</p>
+      <p><strong>Źródła do dalszej nauki (stan informacji: 2026):</strong></p>
+      <ul class="sources">
+        <li><a href="https://partner.steamgames.com/doc/gettingstarted/onboarding">Steamworks — rejestracja i wymagania</a></li>
+        <li><a href="https://partner.steamgames.com/doc/gettingstarted/appfee">Steamworks — opłata Steam Direct</a></li>
+        <li><a href="https://partner.steamgames.com/doc/sdk/uploading">Steamworks — przesyłanie gry przez SteamPipe</a></li>
+        <li><a href="https://partner.steamgames.com/doc/store/review">Steamworks — proces sprawdzania strony i gry</a></li>
+      </ul>
+      <p>Strona jest samodzielna: style są osadzone w pliku, a do wyświetlenia infografiki nie są potrzebne zewnętrzne skrypty ani obrazy. Opłaty i procedury mogą się zmienić — przed publikacją sprawdź dokumentację Steamworks.</p>
+    </footer>
+  </main>
+</body>
+</html>
